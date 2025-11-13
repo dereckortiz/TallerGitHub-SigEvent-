@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="header">
+    <h2>Productos Disponibles</h2>
+    <p>Bienvenido al sistema Prolimsol</p>
+</div>
+
+<div class="products-grid">
+    {% for producto in productos %}
+    <div class="product-card">
+        <div class="product-image">
+            <img src="{{ url_for('static', filename='images/' + producto.imagen) }}" alt="{{ producto.nombre }}"
+                onerror="this.src='{{ url_for('static', filename='images/default.jpg') }}'">
+        </div>
+        <div class="product-info">
+            <h3 class="product-name">{{ producto.nombre }}</h3>
+            <p class="product-price">${{ "%.2f"|format(producto.precio) }}</p>
+            <p class="product-description">{{ producto.descripcion }}</p>
+            <div class="product-details">
+                <span class="detail-item">
+                    <strong>Vence:</strong> {{ producto.fecha_vencimiento.strftime('%d/%m/%Y') }}
+                </span>
+                <span class="detail-item">
+                    <strong>Stock:</strong> {{ producto.cantidad }}
+                </span>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="no-products">
+        <p>No hay productos disponibles en este momento.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
